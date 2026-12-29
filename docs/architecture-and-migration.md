@@ -84,7 +84,7 @@ Build a deterministic parity suite running the candidate `@yiye/chart-engine` al
    - Eastern longitude near midnight (e.g., `2000-12-31 23:59` at `134°E` → `2001-01-01`, `dayShift = +1`).
    - Leap-day rollover (e.g., `2000-03-01 00:05` at `87.62°E` → `2000-02-29`).
 4. **Historical DST & overseas timezones:**
-   - China 1986–1991 summer DST boundaries (e.g., `1986-05-03` UTC+8 vs `1986-05-04` UTC+9; `1988-06-11`).
+   - Include fully fabricated summer dates within the 1986–1991 China DST window; compare explicitly selected civil-time policies and boundary behavior without using real birth inputs.
    - Non-UTC+8 overseas IANA zones (`America/Los_Angeles`, `America/New_York`) including spring-forward gap rejection and fall-back repeated hour handling.
 5. **Near-shichen-boundary EoT sensitivity:** Identify cases within ±2 minutes of odd-hour boundaries where NOAA Julian-century EoT differs from NOAA fractional-year or 3-term Spencer formulas, and document expected deltas.
 6. **External human verification:** Cross-check a curated set of synthetic reference charts against independent reference software (e.g., Wenmo Tianji / 文墨天机 and official `iztro` reference output) and replace `needsHumanVerification: true` flags only after manual review.
